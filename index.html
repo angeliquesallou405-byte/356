@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantSEA X - Financial Information Consulting</title>
+    <style>
+        /* ========== Global Color Variables ========== */
+        :root {
+            --primary: #2563EB;
+            --primary-rgb: 37, 99, 235;
+            --secondary: #38BDF8;
+            --accent: #FBBF24;
+            --bg-dark: #0F172A;
+            --text-main: #E2E8F0;
+            --text-light: #94A3B8;
+            --nav-bg: #1E293B;
+            --page-normal: #334155;
+            --page-disabled: #1E293B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== Navigation Bar ========== */
+        header {
+            background-color: var(--nav-bg);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        .main-nav li a {
+            font-size: 16px;
+            color: var(--text-main);
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .main-nav li a:hover {
+            background-color: var(--primary);
+        }
+
+        .main-nav li a.active {
+            color: var(--accent);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* ========== Page Sections (Single Page Routing) ========== */
+        .page-section {
+            display: none;
+            padding-top: 90px;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ========== Hero Banner ========== */
+        .hero {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .btn-accent:hover {
+            opacity: 0.9;
+        }
+
+        /* ========== Image Gallery ========== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ========== Company Content Blocks ========== */
+        .content-block {
+            background-color: rgba(30, 41, 59, 0.6);
+            border-radius: 10px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+
+        .content-block h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .content-block h3 {
+            font-size: 22px;
+            margin: 25px 0 15px;
+            color: var(--accent);
+        }
+
+        .content-block p {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .content-block ul {
+            color: var(--text-light);
+            font-size: 16px;
+            margin: 10px 0 20px 20px;
+            list-style: disc;
+        }
+
+        .content-block ul li {
+            margin-bottom: 8px;
+        }
+
+        /* ========== Contact Page ========== */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .contact-info h3 {
+            font-size: 22px;
+            color: var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--nav-bg);
+            border: 1px solid var(--page-normal);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 16px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .success-msg {
+            color: #10B981;
+            font-weight: 600;
+            display: none;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* ========== Pagination Style ========== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 50px 0;
+        }
+
+        .page-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background-color: var(--page-normal);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .page-link.active {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .page-link.disabled {
+            background-color: var(--page-disabled);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            background-color: var(--nav-bg);
+            text-align: center;
+            padding: 25px 0;
+            color: var(--text-light);
+            margin-top: 40px;
+        }
+
+        /* ========== Responsive Mobile ========== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .main-nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--nav-bg);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+
+            .main-nav.show {
+                display: flex;
+            }
+
+            .main-nav li a {
+                display: block;
+                padding: 15px 20px;
+                border-radius: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .content-block {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">QuantSEA X <span>Finance</span></div>
+            <div class="menu-toggle" id="menuToggle">☰</div>
+            <ul class="main-nav" id="mainNav">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">About Us</a></li>
+                <li><a href="#services" class="nav-link" data-page="services">Services</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <img src="https://angeliquesallou405-byte.github.io/356/16.jpg" alt="QuantSEA X Financial Consulting">
+            </div>
+            <div class="hero-content">
+                <h1>Professional Financial Information Consulting</h1>
+                <p>QuantSEA X provides high-end, reliable and comprehensive financial information consulting services for global clients. We focus on market analysis, financial planning and industry research to support your business growth.</p>
+                <a href="#contact" class="btn nav-link" data-page="contact">Get In Touch</a>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/17.jpg" alt="Financial Image">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/18.jpg" alt="Financial Image">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/19.jpg" alt="Financial Image">
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>Why Choose QuantSEA X</h2>
+                <p>With rich industry experience and professional analyst teams, we deliver accurate financial data, in-depth market insights and customized consulting solutions. We adhere to integrity, professionalism and innovation to create long-term value for every partner.</p>
+                <p>Our business covers financial market research, investment consulting, risk assessment and strategic planning, serving enterprises, institutions and individual investors across multiple regions.</p>
+            </div>
+
+            <!-- Pagination Demo -->
+            <div class="pagination">
+                <a href="#" class="page-link disabled">‹</a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">›</a>
+            </div>
+        </section>
+
+        <!-- About Us Page (Enhanced Content) -->
+        <section id="about" class="page-section">
+            <div class="content-block">
+                <h2>About QuantSEA X Company</h2>
+                <p>Founded in 2010, QuantSEA X is a leading professional financial information consulting firm headquartered in Aberdeen, Scotland—one of Europe's premier energy and financial hubs. What began as a boutique advisory firm serving local energy sector clients has evolved into a globally recognized consultancy with a diverse client base spanning 28 countries across Europe, Asia, North America, and the Middle East.</p>
+                <p>Our core team comprises over 50 senior financial experts, CFA-certified analysts, risk management specialists, and industry consultants, each with a minimum of 10 years of hands-on experience in global financial markets. We maintain strategic partnerships with leading financial data providers (Bloomberg, Refinitiv, S&P Global) and academic institutions to ensure our insights are rooted in cutting-edge research and real-time market data.</p>
+                <h3>Our Core Values</h3>
+                <ul>
+                    <li><strong>Integrity:</strong> We uphold the highest ethical standards in all client engagements, ensuring full transparency and confidentiality.</li>
+                    <li><strong>Expertise:</strong> Our team combines deep industry knowledge with data-driven analysis to deliver actionable insights.</li>
+                    <li><strong>Client-Centricity:</strong> Every solution is tailored to align with our clients' unique business goals and risk profiles.</li>
+                    <li><strong>Innovation:</strong> We continuously evolve our methodologies to adapt to the rapidly changing global financial landscape.</li>
+                </ul>
+                <p>We strictly adhere to international financial regulations and industry best practices, holding certifications from the Financial Conduct Authority (FCA) in the UK and the International Compliance Association (ICA). Our commitment to quality has earned us multiple industry awards, including the "Best Financial Consultancy in Scotland" (2022-2024) by the European Financial Awards.</p>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/20.jpg" alt="Company Headquarters in Aberdeen">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/21.jpg" alt="Our Expert Analyst Team">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/22.jpg" alt="Modern Office with Real-Time Market Dashboards">
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>Our Vision & Mission</h2>
+                <h3>Vision</h3>
+                <p>To become a world-class trusted financial information consulting brand, empowering clients to navigate global markets with confidence and achieve sustainable financial success.</p>
+                <h3>Mission</h3>
+                <p>We empower clients with professional financial intelligence, data-driven insights, and tailored consulting services that enable informed decision-making. Our mission is to bridge the gap between complex financial markets and our clients' strategic objectives, helping them mitigate risks, seize opportunities, and optimize their financial performance.</p>
+                <h3>Our Growth Journey</h3>
+                <p>2010: Established in Aberdeen, focusing on energy sector financial consulting<br>
+                2015: Expanded services to include global investment consulting and risk assessment<br>
+                2018: Opened regional offices in London and Dubai<br>
+                2020: Launched proprietary financial analytics platform for real-time market monitoring<br>
+                2023: Expanded client base to include Fortune 500 companies and sovereign wealth funds<br>
+                2024: Recognized as a Top 10 Financial Consultancy in Europe by Global Finance Magazine</p>
+            </div>
+        </section>
+
+        <!-- Services Page (Enhanced Content) -->
+        <section id="services" class="page-section">
+            <div class="content-block">
+                <h2>Our Comprehensive Financial Services</h2>
+                <p>QuantSEA X offers a full spectrum of specialized financial information consulting services designed to address the diverse needs of corporations, financial institutions, high-net-worth individuals, and government entities. Our services are structured into six core practice areas, each led by senior industry specialists:</p>
+                
+                <h3>1. Global Financial Market Research & Analysis</h3>
+                <ul>
+                    <li>Real-time monitoring and analysis of equity, fixed income, commodity, and forex markets</li>
+                    <li>Macro-economic trend analysis and geopolitical risk assessment</li>
+                    <li>Sector-specific research (energy, technology, healthcare, financial services)</li>
+                    <li>Customized market reports with actionable insights and forecast models</li>
+                    <li>Competitive intelligence and market share analysis</li>
+                </ul>
+
+                <h3>2. Investment Consulting & Portfolio Optimization</h3>
+                <ul>
+                    <li>Personalized investment strategy development aligned with risk tolerance and return goals</li>
+                    <li>Portfolio diversification and asset allocation recommendations</li>
+                    <li>Alternative investment analysis (private equity, hedge funds, real assets)</li>
+                    <li>Performance benchmarking and portfolio rebalancing guidance</li>
+                    <li>ESG (Environmental, Social, Governance) investment integration</li>
+                </ul>
+
+                <h3>3. Financial Risk Assessment & Control Planning</h3>
+                <ul>
+                    <li>Comprehensive risk audits (market risk, credit risk, operational risk)</li>
+                    <li>Stress testing and scenario analysis for financial portfolios</li>
+                    <li>Risk mitigation strategies and hedging solutions</li>
+                    <li>Compliance risk assessment and regulatory compliance support</li>
+                    <li>Enterprise risk management framework development</li>
+                </ul>
+
+                <h3>4. Enterprise Financial Strategy Consulting</h3>
+                <ul>
+                    <li>CFO advisory services and financial planning & analysis (FP&A)</li>
+                    <li>Mergers & acquisitions (M&A) due diligence and valuation</li>
+                    <li>Capital structure optimization and fundraising strategy</li>
+                    <li>Cost optimization and cash flow management</li>
+                    <li>Long-term financial planning and strategic budgeting</li>
+                </ul>
+
+                <h3>5. Industry Data Report & Customized Research</h3>
+                <ul>
+                    <li>Custom research projects tailored to specific business objectives</li>
+                    <li>Industry benchmarking and performance analysis</li>
+                    <li>Customer segmentation and market opportunity identification</li>
+                    <li>Data visualization and interactive dashboards for ongoing monitoring</li>
+                    <li>White paper development and thought leadership research</li>
+                </ul>
+
+                <h3>6. Cross-Border Financial Information Support</h3>
+                <ul>
+                    <li>International tax planning and regulatory compliance</li>
+                    <li>Cross-border transaction advisory and foreign exchange risk management</li>
+                    <li>Global market entry strategy and feasibility studies</li>
+                    <li>Transfer pricing analysis and documentation</li>
+                    <li>Multinational cash management and treasury optimization</li>
+                </ul>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/23.jpg" alt="Custom Financial Analysis Reports">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/24.jpg" alt="Market Trend Analysis Dashboard">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://angeliquesallou405-byte.github.io/356/25.jpg" alt="One-on-One Consulting with Financial Experts">
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>Our Service Advantages</h2>
+                <h3>End-to-End Client Support</h3>
+                <p>We provide a seamless client experience from initial consultation to ongoing support. Each client is assigned a dedicated account manager and a team of specialists to ensure consistent, high-quality service delivery.</p>
+                
+                <h3>Proprietary Analytics Tools</h3>
+                <p>Our in-house developed financial analytics platform integrates real-time market data, predictive modeling, and AI-driven insights to deliver faster, more accurate analysis than traditional methods.</p>
+                
+                <h3>Industry Specialization</h3>
+                <p>Our team includes specialists with deep domain expertise in key sectors (energy, fintech, healthcare, manufacturing), allowing us to provide industry-specific insights that generic consultancies cannot match.</p>
+                
+                <h3>Confidentiality & Security</h3>
+                <p>We maintain the highest standards of data security and confidentiality, with ISO 27001 certification for information security management. All client data is encrypted and stored in compliance with GDPR and international data protection regulations.</p>
+                
+                <h3>Flexible Engagement Models</h3>
+                <p>We offer flexible engagement options to suit your needs:
+                <ul>
+                    <li>Project-based consulting (one-time deliverables)</li>
+                    <li>Retainer-based ongoing advisory</li>
+                    <li>On-site team augmentation</li>
+                    <li>Custom training programs for your finance team</li>
+                </ul>
+                </p>
+                
+                <h3>Proven Track Record</h3>
+                <p>Our clients consistently achieve measurable results: 92% of our corporate clients report improved financial performance within 12 months of working with us, and our investment advisory clients have outperformed market benchmarks by an average of 4.2% annually over the past 5 years.</p>
+            </div>
+        </section>
+
+        <!-- Contact Us Page (Enhanced Content) -->
+        <section id="contact" class="page-section">
+            <div class="content-block">
+                <h2>Get In Touch With QuantSEA X</h2>
+                <p>Whether you have questions about our services, need a customized consulting proposal, or want to discuss your specific financial challenges, our team is ready to assist you. We offer multiple channels to connect with us, and we commit to responding to all inquiries within 24 business hours.</p>
+                
+                <div class="contact-wrap">
+                    <div class="contact-info">
+                        <h3>Our Primary Location</h3>
+                        <p><strong>Address:</strong> 54 Rosemount Place, Aberdeen AB25 2YE, Scotland, United Kingdom</p>
+                        <p><strong>Phone:</strong> +44 7758 561418 (Main Line)</p>
+                        <p><strong>Business Hours:</strong> Monday - Friday, 09:00 - 18:00 (GMT)</p>
+                        <p><strong>Emergency Support:</strong> +44 7890 123456 (24/7 for retained clients)</p>
+                        <p><strong>Email:</strong> info@QuantSEA Xfinance.com (General Inquiries)<br>
+                           consult@QuantSEA Xfinance.com (Consulting Proposals)<br>
+                           support@QuantSEA Xfinance.com (Client Support)</p>
+                        
+                        <h3>Regional Offices</h3>
+                        <p><strong>London:</strong> 10 Fleet Street, London EC4Y 1AA<br>
+                           Phone: +44 20 7946 0888</p>
+                        <p><strong>Dubai:</strong> Level 25, Sheikh Zayed Road, Dubai International Financial Centre<br>
+                           Phone: +971 4 321 7890</p>
+                        
+                        <h3>How To Find Us</h3>
+                        <p>Our Aberdeen headquarters is located in the city center, a 5-minute walk from Aberdeen Railway Station. Free visitor parking is available at the rear of the building (Rosemount Place Car Park). For international visitors, we offer airport pickup services from Aberdeen International Airport by prior arrangement.</p>
+                        
+                        <h3>Preferred Contact Methods</h3>
+                        <p>- For initial consultations: Schedule a virtual meeting via email or phone<br>
+                           - For detailed proposals: Request a formal meeting at our offices or virtual conference<br>
+                           - For urgent matters: Call our main line or emergency support (retained clients only)<br>
+                           - For document submission: Use our secure client portal (available upon request)</p>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" placeholder="Your Full Name" required>
+                        <input type="email" placeholder="Your Business Email Address" required>
+                        <input type="tel" placeholder="Your Phone Number (with country code)" required>
+                        <select style="width:100%; padding:14px; background:var(--nav-bg); border:1px solid var(--page-normal); border-radius:6px; color:var(--text-main); font-size:16px;">
+                            <option value="" disabled selected>Select Inquiry Type</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="consulting">Consulting Service Request</option>
+                            <option value="proposal">Custom Proposal Request</option>
+                            <option value="support">Client Support</option>
+                            <option value="partnership">Partnership Opportunity</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <textarea rows="6" placeholder="Please describe your inquiry/requirements in detail (include your company name, specific needs, and preferred contact time)" required></textarea>
+                        <button type="submit" class="btn btn-accent">Submit Message</button>
+                        <div class="success-msg" id="successMsg">Your message has been submitted successfully! We will contact you within 24 business hours.</div>
+                    </form>
+                </div>
+                
+                <div style="margin-top:30px;">
+                    <h3>What To Expect After Contacting Us</h3>
+                    <p>1. Acknowledgment: You will receive an email confirmation within 1 hour of submitting your inquiry<br>
+                       2. Initial Response: Our team will review your inquiry and respond within 24 business hours<br>
+                       3. Consultation: For service-related inquiries, we will schedule a 30-minute introductory call<br>
+                       4. Proposal: If applicable, we will provide a customized proposal within 3-5 business days<br>
+                       5. Follow-Up: We will follow up with you regularly until your inquiry is fully addressed</p>
+                    
+                    <p>We respect your privacy and will never share your contact information with third parties. All communications with QuantSEA X are covered by our confidentiality agreement, and your financial information will be protected in accordance with international data protection laws.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 QuantSEA X Financial Information Consulting. All Rights Reserved.</p>
+            <p>Address: 54 Rosemount Pl, Aberdeen AB25 2YE, Scotland | Tel: +44 7758561418 | Email: info@QuantSEA Xfinance.com</p>
+            <p>Regulated by the Financial Conduct Authority (FCA) | ISO 27001 Certified | Member of the International Financial Consulting Association</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('show');
+        });
+
+        // Page Switch Routing
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageSections = document.querySelectorAll('.page-section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+
+                // Hide all pages
+                pageSections.forEach(page => {
+                    page.classList.remove('active');
+                });
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+
+                // Update nav active status
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`[data-page="${targetPage}"]`).classList.add('active');
+
+                // Close mobile menu after click
+                mainNav.classList.remove('show');
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Contact Form - Always return submit success
+        const contactForm = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMsg');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            successMsg.style.display = 'block';
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+                contactForm.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
